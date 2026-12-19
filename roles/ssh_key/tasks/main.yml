@@ -36,7 +36,7 @@
     path: "{{ ansible_env.HOME }}/.ssh/config"
     marker: "# {mark} ANSIBLE MANAGED BLOCK - {{ ssh_key_prefix | default('default') }}"
     block: |
-      Host {{ 'github.com-' + ssh_key_prefix if ssh_key_prefix is defined else 'github.com' }}
+      Host {{ 'github.com ' if ssh_key_prefix is defined and ssh_github_default | default(false) | bool else '' }}{{ 'github.com-' + ssh_key_prefix if ssh_key_prefix is defined else 'github.com' }}
         HostName github.com
         User git
         IdentityFile ~/.ssh/{{ ssh_key_name }}

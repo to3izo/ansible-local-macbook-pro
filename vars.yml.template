@@ -5,4 +5,5 @@ git_user_email: "your.email@example.com"
 
 # SSH鍵設定
 # ssh_key_prefix: prefix-name         # "id_ed25519_{ssh_key_prefix}" を設定する場合. コメントアウトすると "id_ed25519"
+# ssh_github_default: true  # プレフィックス付きの鍵を github.com でも使用する
 # ssh_key_comment: "custom@hostname"  # コメントアウトすると自動生成
